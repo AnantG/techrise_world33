@@ -58,17 +58,6 @@ The electronics mount on a 3D-printed insert inside the TechRise flight box. Det
 Sri Undavalli, Jerry Qiu, Anant Grover, Aayush Aggarwal, Chaitanya Ballari, Pranav Rao, Ranvir Singh, Karthik Pakanati
 Team lead teacher: Mr. Lee
 
-## Contributions
-
-- **Sri Undavalli:** TODO
-- **Jerry Qiu:** TODO
-- **Anant Grover:** TODO
-- **Aayush Aggarwal:** TODO
-- **Chaitanya Ballari:** TODO
-- **Pranav Rao:** TODO
-- **Ranvir Singh:** TODO
-- **Karthik Pakanati:** TODO
-
 ## Acknowledgments
 
 - **NASA TechRise Student Challenge**, run by [Future Engineers](https://www.futureengineers.org/) with NASA's Flight Opportunities program, for the flight, mentorship and starter hardware
