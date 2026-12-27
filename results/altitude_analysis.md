@@ -34,6 +34,6 @@ During float, altitude is nearly constant (above 23 km), so altitude can't expla
 
 - A large raw correlation that shrinks toward zero after controlling for altitude means altitude was doing the work, not the gas.
 - A correlation that survives both controls is worth a closer look, but it is still observational. This payload had no way to vary a gas while holding everything else fixed.
-- The CO2 sensor mostly reads 0 above about 9.8 km and has no valid readings during float, so its results rest on a small slice of the flight and can't speak to the ozone layer.
+- The CO2 sensor has no valid (non-zero) readings during float. On ascent there is one isolated zero at about 9.8 km, readings are mostly valid to about 15 km, and the last valid one is near 16.8 km. On descent, valid readings return intermittently from about 17.6 km. So the CO2 results rest on a small slice of the flight, with very few readings above 15 km, and say nothing about conditions at float altitude.
 - The ozone unit is most likely ppb, not ppm (see `results/README.md`). Rank correlations don't depend on units, but the raw values shouldn't be quoted as ppm.
 - Rows are autocorrelated, so the intervals are wider than a naive formula would give. They still don't account for sensor drift or calibration.

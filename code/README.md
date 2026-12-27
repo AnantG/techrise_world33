@@ -4,10 +4,14 @@ All code targets the **Adafruit Metro M4 Express** connected to the TechRise **P
 
 | Folder | File | What it is | Author |
 |---|---|---|---|
-| `flight/` | `WORLD33_code.py` | Our CircuitPython flight loop: reads balloon telemetry, detects flight-phase changes, and appends each packet to `/sd/WORLD.txt` on the microSD card. | Team WORLD-33 |
+| `flight/` | `WORLD33_code.py` | Our CircuitPython telemetry logger: reads balloon telemetry, detects flight-phase changes, and appends the latest packet to `/sd/WORLD.txt` on the microSD card about once per second. It doesn't read any gas or UV sensors (see below). | Team WORLD-33 |
 | `flight/` | `worldview_lib.py` | Telemetry parser for the World View data stream. | Future Engineers starter library, **modified by Team WORLD-33** (see below) |
 | `arduino-demo/` | `worldview.ino` | Arduino version of the telemetry demo, used while we were comparing Arduino with CircuitPython. | Future Engineers demo, **modified by Team WORLD-33** (GO LED blink logic) |
 | `component-tests/` | `SDIO_code.py` | Test that writes "Hello World!" to the microSD breakout every 2 s, used to verify SD wiring before integrating it. | Adafruit example (MIT) |
+
+## Sensor-reading code is not in this repository
+
+`WORLD33_code.py` logs only balloon telemetry: time, position, altitude, speed, heading, vertical velocity, pressure and temperature. It never reads the ozone, CO₂, NO₂ or UV/light sensors, and neither does any other file here. The sensor columns in [`world33_flight_data.csv`](../results/data/world33_flight_data.csv) must therefore have come from code that is not in this repository.
 
 ## What we changed in the Future Engineers library
 
@@ -38,3 +42,9 @@ time, latitude, longitude, altitude_m, speed_mps, heading_deg, velocity_down_mps
 ```
 
 Flight-phase changes are written to the log as plain-text lines between data rows.
+
+## Known issues
+
+**`WORLD33_code.py` can log the same packet more than once.** In `worldview_lib.py`, the `new_data` flag is set when a data packet arrives and is cleared only when the `data` property is read. `WORLD33_code.py` checks `sim.new_data` but never reads `sim.data`, so after the first packet the flag stays true. The loop then writes a row on every pass, about once per second, whether or not a new packet has arrived. If telemetry stops for more than 1.5 s, the fields are written as `None`.
+
+We found this by reading the code, not by testing it on hardware. The code is left unchanged as a record of the project.

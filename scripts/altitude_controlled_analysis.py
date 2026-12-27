@@ -20,9 +20,11 @@ Because consecutive readings are autocorrelated, 95% intervals come from a
 block bootstrap (blocks of 60 rows, about 6 minutes), not from a standard
 formula that assumes independent rows.
 
-CO2 rows equal to 0 are excluded: the sensor stopped reporting above ~10 km
-(see results/README.md, note 2). So CO2 results only cover the ascent below
-~10 km and the end of the descent.
+CO2 rows equal to 0 are excluded as invalid (see results/README.md, note 2).
+On ascent there is one isolated zero at ~9.8 km, readings are mostly valid to
+~15 km, and the last valid one is near 16.8 km. Every float reading is 0. On
+descent, valid readings return intermittently from ~17.6 km. So CO2 results
+cover only the lower part of the ascent and descent, and none of the float.
 
 Usage (from the repository root):
     pip install pandas matplotlib numpy
@@ -204,9 +206,12 @@ lines += [
     "- A correlation that survives both controls is worth a closer look, but it "
     "is still observational. This payload had no way to vary a gas while "
     "holding everything else fixed.",
-    "- The CO2 sensor mostly reads 0 above about 9.8 km and has no valid "
-    "readings during float, so its results rest on a small slice of the flight "
-    "and can't speak to the ozone layer.",
+    "- The CO2 sensor has no valid (non-zero) readings during float. On ascent "
+    "there is one isolated zero at about 9.8 km, readings are mostly valid to "
+    "about 15 km, and the last valid one is near 16.8 km. On descent, valid "
+    "readings return intermittently from about 17.6 km. So the CO2 results rest "
+    "on a small slice of the flight, with very few readings above 15 km, and "
+    "say nothing about conditions at float altitude.",
     "- The ozone unit is most likely ppb, not ppm (see `results/README.md`). Rank "
     "correlations don't depend on units, but the raw values shouldn't be quoted "
     "as ppm.",
